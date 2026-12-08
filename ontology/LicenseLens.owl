@@ -1,0 +1,262 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/pc/ontologies/2026/11/untitled-ontology-3/"
+     xml:base="http://www.semanticweb.org/pc/ontologies/2026/11/untitled-ontology-3/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:licenselens="http://example.org/licenselens#">
+    <owl:Ontology rdf:about="http://example.org/licenselens"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/licenselens#dependsOn -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/licenselens#dependsOn">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/licenselens#directlyDependsOn -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/licenselens#directlyDependsOn">
+        <rdfs:subPropertyOf rdf:resource="http://example.org/licenselens#dependsOn"/>
+        <rdfs:domain rdf:resource="http://example.org/licenselens#SoftwareArtifact"/>
+        <rdfs:range rdf:resource="http://example.org/licenselens#SoftwarePackage"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/licenselens#hasDependencyLicense -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/licenselens#hasDependencyLicense">
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/licenselens#dependsOn"/>
+            <rdf:Description rdf:about="http://example.org/licenselens#hasLicense"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/licenselens#hasLicense -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/licenselens#hasLicense">
+        <rdfs:domain rdf:resource="http://example.org/licenselens#SoftwarePackage"/>
+        <rdfs:range rdf:resource="http://example.org/licenselens#License"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/licenselens#licenseURL -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/licenselens#licenseURL">
+        <rdfs:domain rdf:resource="http://example.org/licenselens#License"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/licenselens#packageVersion -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/licenselens#packageVersion">
+        <rdfs:domain rdf:resource="http://example.org/licenselens#SoftwarePackage"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/licenselens#projectName -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/licenselens#projectName">
+        <rdfs:domain rdf:resource="http://example.org/licenselens#SoftwareProject"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/licenselens#CopyleftLicense -->
+
+    <owl:Class rdf:about="http://example.org/licenselens#CopyleftLicense">
+        <rdfs:subClassOf rdf:resource="http://example.org/licenselens#License"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/licenselens#License -->
+
+    <owl:Class rdf:about="http://example.org/licenselens#License"/>
+    
+
+
+    <!-- http://example.org/licenselens#PermissiveLicense -->
+
+    <owl:Class rdf:about="http://example.org/licenselens#PermissiveLicense">
+        <rdfs:subClassOf rdf:resource="http://example.org/licenselens#License"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/licenselens#ReviewRequiredProject -->
+
+    <owl:Class rdf:about="http://example.org/licenselens#ReviewRequiredProject">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/licenselens#SoftwareProject"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/licenselens#hasDependencyLicense"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/licenselens#ReviewTriggeringLicense"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://example.org/licenselens#SoftwareProject"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/licenselens#ReviewTriggeringLicense -->
+
+    <owl:Class rdf:about="http://example.org/licenselens#ReviewTriggeringLicense">
+        <rdfs:subClassOf rdf:resource="http://example.org/licenselens#License"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/licenselens#SoftwareArtifact -->
+
+    <owl:Class rdf:about="http://example.org/licenselens#SoftwareArtifact"/>
+    
+
+
+    <!-- http://example.org/licenselens#SoftwarePackage -->
+
+    <owl:Class rdf:about="http://example.org/licenselens#SoftwarePackage">
+        <rdfs:subClassOf rdf:resource="http://example.org/licenselens#SoftwareArtifact"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/licenselens#SoftwareProject -->
+
+    <owl:Class rdf:about="http://example.org/licenselens#SoftwareProject">
+        <rdfs:subClassOf rdf:resource="http://example.org/licenselens#SoftwareArtifact"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/licenselens#StrongCopyleftLicense -->
+
+    <owl:Class rdf:about="http://example.org/licenselens#StrongCopyleftLicense">
+        <rdfs:subClassOf rdf:resource="http://example.org/licenselens#CopyleftLicense"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/licenselens#WeakCopyleftLicense -->
+
+    <owl:Class rdf:about="http://example.org/licenselens#WeakCopyleftLicense">
+        <rdfs:subClassOf rdf:resource="http://example.org/licenselens#CopyleftLicense"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/licenselens#GPL3_License -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/licenselens#GPL3_License">
+        <rdf:type rdf:resource="http://example.org/licenselens#ReviewTriggeringLicense"/>
+        <rdf:type rdf:resource="http://example.org/licenselens#StrongCopyleftLicense"/>
+        <licenselens:licenseURL rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://www.gnu.org/licenses/gpl-3.0.html</licenselens:licenseURL>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/licenselens#MIT_License -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/licenselens#MIT_License">
+        <rdf:type rdf:resource="http://example.org/licenselens#PermissiveLicense"/>
+        <licenselens:licenseURL rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://opensource.org/license/mit</licenselens:licenseURL>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/licenselens#PackageA -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/licenselens#PackageA">
+        <rdf:type rdf:resource="http://example.org/licenselens#SoftwarePackage"/>
+        <licenselens:directlyDependsOn rdf:resource="http://example.org/licenselens#PackageB"/>
+        <licenselens:hasLicense rdf:resource="http://example.org/licenselens#MIT_License"/>
+        <licenselens:packageVersion>1.0.0</licenselens:packageVersion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/licenselens#PackageB -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/licenselens#PackageB">
+        <rdf:type rdf:resource="http://example.org/licenselens#SoftwarePackage"/>
+        <licenselens:hasLicense rdf:resource="http://example.org/licenselens#GPL3_License"/>
+        <licenselens:packageVersion>2.0.0</licenselens:packageVersion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/licenselens#ProjectAlpha -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/licenselens#ProjectAlpha">
+        <rdf:type rdf:resource="http://example.org/licenselens#SoftwareProject"/>
+        <licenselens:directlyDependsOn rdf:resource="http://example.org/licenselens#PackageA"/>
+        <licenselens:projectName>LicenseLens Demo Project</licenselens:projectName>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

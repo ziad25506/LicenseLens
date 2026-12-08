@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LicenseLens | License Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            <div>
+                <h2>LicenseLens</h2>
+                <span>License Intelligence</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <a href="/" class="nav-item active">
+                <span>◈</span> Dashboard
+            </a>
+
+            <a href="#analyzer" class="nav-item">
+                <span>⌕</span> Project Analyzer
+            </a>
+
+            <a href="#results" class="nav-item">
+                <span>▤</span> Analysis Reports
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="engine-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Reasoning Engine</strong>
+                    <small>OWL + HermiT</small>
+                </div>
+            </div>
+
+            <p class="version">LicenseLens v1.0</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Dashboard</span>
+                <h1>License Analysis Dashboard</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="engine-badge">
+                    <span class="status-dot"></span>
+                    Engine Online
+                </span>
+                <div class="avatar">LL</div>
+            </div>
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome-section">
+            <div>
+                <span class="eyebrow">OPEN-SOURCE INTELLIGENCE</span>
+                <h2>Understand your dependencies.</h2>
+                <p>
+                    Analyze software dependencies and identify
+                    license risks using ontology-based reasoning.
+                </p>
+            </div>
+
+            <div class="welcome-symbol">⌘</div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-icon purple">◈</span>
+                <p>Reasoning Engine</p>
+                <h3>HermiT</h3>
+                <small>OWL 2 Reasoner</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon blue">⌘</span>
+                <p>Supported Licenses</p>
+                <h3>02</h3>
+                <small>MIT & GPL-3.0</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon green">✓</span>
+                <p>Analysis Engine</p>
+                <h3>Active</h3>
+                <small>Flask + Owlready2</small>
+            </div>
+
+        </section>
+
+        <!-- Analyzer -->
+        <section class="panel analyzer-panel" id="analyzer">
+
+            <div class="panel-header">
+                <div>
+                    <span class="eyebrow">NEW ANALYSIS</span>
+                    <h2>Project Analyzer</h2>
+                    <p>Enter your project and its software dependencies.</p>
+                </div>
+
+                <span class="step-label">01 / CONFIGURATION</span>
+            </div>
+
+            <form id="analysisForm">
+
+                <div class="form-group">
+                    <label for="projectName">Project Name</label>
+                    <input
+                        type="text"
+                        id="projectName"
+                        placeholder="e.g. MySoftwareProject"
+                        value="ProjectAlpha"
+                        required
+                    >
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="dependencies-header">
+                    <div>
+                        <h3>Software Dependencies</h3>
+                        <p>Add packages, versions and their licenses.</p>
+                    </div>
+
+                    <button type="button" class="btn-secondary"
+                            id="addPackageBtn">
+                        + Add Package
+                    </button>
+                </div>
+
+                <div id="packagesContainer">
+
+                    <!-- Package A -->
+                    <div class="package-card" data-package>
+
+                        <div class="package-heading">
+                            <span class="package-number">01</span>
+                            <strong>Package Details</strong>
+                            <button type="button"
+                                    class="remove-package"
+                                    aria-label="Remove package">
+                                ×
+                            </button>
+                        </div>
+
+                        <div class="package-fields">
+
+                            <div class="form-group">
+                                <label>Package Name</label>
+                                <input type="text"
+                                       class="package-name"
+                                       value="PackageA"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Version</label>
+                                <input type="text"
+                                       class="package-version"
+                                       value="1.0.0"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>License</label>
+                                <select class="package-license">
+                                    <option value="MIT">MIT</option>
+                                    <option value="GPL-3.0">GPL-3.0</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label>Package Dependencies</label>
+                            <input type="text"
+                                   class="package-dependencies"
+                                   placeholder="PackageB (comma-separated)"
+                                   value="PackageB">
+                            <small>Enter package names separated by commas.</small>
+                        </div>
+
+                    </div>
+
+                    <!-- Package B -->
+                    <div class="package-card" data-package>
+
+                        <div class="package-heading">
+                            <span class="package-number">02</span>
+                            <strong>Package Details</strong>
+                            <button type="button"
+                                    class="remove-package"
+                                    aria-label="Remove package">
+                                ×
+                            </button>
+                        </div>
+
+                        <div class="package-fields">
+
+                            <div class="form-group">
+                                <label>Package Name</label>
+                                <input type="text"
+                                       class="package-name"
+                                       value="PackageB"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Version</label>
+                                <input type="text"
+                                       class="package-version"
+                                       value="2.0.0"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>License</label>
+                                <select class="package-license">
+                                    <option value="MIT">MIT</option>
+                                    <option value="GPL-3.0" selected>GPL-3.0</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label>Package Dependencies</label>
+                            <input type="text"
+                                   class="package-dependencies"
+                                   placeholder="No dependencies">
+                            <small>Enter package names separated by commas.</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group project-dependencies">
+                    <label for="projectDependencies">
+                        Project Direct Dependencies
+                    </label>
+
+                    <input
+                        type="text"
+                        id="projectDependencies"
+                        value="PackageA"
+                        placeholder="PackageA, PackageB"
+                        required
+                    >
+
+                    <small>
+                        Which packages does your project directly depend on?
+                    </small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn-reset">
+                        Reset Form
+                    </button>
+
+                    <button type="submit" class="btn-primary"
+                            id="analyzeBtn">
+                        Analyze Project <span>→</span>
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Results -->
+        <section class="panel results-panel" id="results" hidden>
+
+            <div class="panel-header">
+                <div>
+                    <span class="eyebrow">ANALYSIS OUTPUT</span>
+                    <h2>Analysis Results</h2>
+                    <p>Ontology-based dependency and license analysis.</p>
+                </div>
+            </div>
+
+            <div id="resultContent"></div>
+
+        </section>
+
+        <footer class="footer">
+            <span>LicenseLens © 2026</span>
+            <span>Powered by OWL 2 · Owlready2 · HermiT</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
